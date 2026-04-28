@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>CivicConnect - Discussions</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css?v=10">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="dashboard-page">
+
+<nav class="topbar-modern">
+    <div class="logo-modern">
+        <div class="logo-icon-small"><i class="fa-solid fa-building"></i></div>
+        <span>CivicConnect</span>
+    </div>
+
+    <div class="nav-links-modern">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/issues">Issues</a>
+        <a href="/updates">Updates</a>
+        <a href="/discussions" class="active">Discussions</a>
+    </div>
+
+    <div class="user-section-modern">
+        <a href="/logout" class="logout-icon" title="Logout"><i class="fa-solid fa-arrow-right-from-bracket"></i></a>
+    </div>
+</nav>
+
+<div class="container-modern">
+    <div class="page-header" style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 30px;">
+        <div>
+            <h1>Community Discussions</h1>
+            <p class="subtitle">Engage with your neighbors and local representatives</p>
+        </div>
+        <button class="action-btn" style="background: var(--primary); color: white; border: none; padding: 12px 20px;"><i class="fa-solid fa-plus"></i> New Topic</button>
+    </div>
+
+    <div class="activity-box-modern fade-in" style="margin-bottom: 30px;">
+        <div class="activity-header">
+            <h3>Start a New Discussion</h3>
+        </div>
+        <div style="padding: 30px;">
+            <form action="/save-discussion" method="post">
+                <input type="hidden" name="author" th:value="${name != null ? name : 'Anonymous'}">
+                <input type="hidden" name="role" th:value="${role != null ? role : 'Citizen'}">
+                
+                <div class="form-group">
+                    <label>Discussion Topic</label>
+                    <input type="text" name="topic" placeholder="e.g., Ideas for improving local parks" required>
+                </div>
+                <div class="form-group">
+                    <label>Details</label>
+                    <textarea name="content" placeholder="Share your thoughts..." required></textarea>
+                </div>
+                <button type="submit" class="btn-primary-modern" style="margin-top: 15px;">Post Topic</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="activity-box-modern fade-in" style="animation-delay: 0.2s;">
+        <div class="activity-header">
+            <h3>Active Threads</h3>
+        </div>
+        
+        <div class="activity-list">
+            <div class="activity-item" th:if="${#lists.isEmpty(discussions)}">
+                <p style="color: var(--text-muted); padding: 20px;">No discussions yet. Be the first to start one! 🚀</p>
+            </div>
+
+            <div class="activity-item" th:each="d : ${discussions}">
+                <div class="activity-icon"><i class="fa-regular fa-comments" style="color:#a855f7"></i></div>
+                <div class="activity-content" style="flex: 1;">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                        <div>
+                            <h4 style="font-size: 18px; margin-bottom: 8px;" th:text="${d.topic}">Topic Title</h4>
+                            <p style="font-size: 15px; color: var(--text-muted); line-height: 1.5; margin-bottom: 15px;" th:text="${d.content}">Content</p>
+                            <div class="activity-meta">
+                                <span class="date">Posted by <strong th:text="${d.author}">Author</strong> (<span th:text="${d.role}">Role</span>)</span>
+                                <span class="status badge-purple">Active</span>
+                            </div>
+                        </div>
+                        <button class="action-btn" style="padding: 8px 15px; font-size: 13px;"><i class="fa-solid fa-reply"></i> Reply</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

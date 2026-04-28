@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>CivicConnect Register</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css?v=5">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="login-page">
+
+    <div class="login-wrapper">
+        <div class="logo-top">
+            <div class="logo-icon"><i class="fa-solid fa-building"></i></div>
+        </div>
+        <div class="title-top">
+            <h1>CivicConnect</h1>
+            <p>Your Voice in Government</p>
+        </div>
+
+        <div class="login-card-modern">
+            <h2>Create Account</h2>
+
+            <form action="/register" method="post">
+                <!-- Error Message -->
+                <p th:if="${error}" style="color:#ef4444; font-size:14px; text-align:center; margin-bottom:15px; font-weight:600;" th:text="${error}"></p>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" name="name" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" name="email" placeholder="Enter your email" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" name="password" placeholder="Create a password" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Confirm Password</label>
+                        <input type="password" name="confirmPassword" placeholder="Confirm your password" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="text" name="phone" placeholder="Enter your phone number">
+                </div>
+
+                <div class="form-group">
+                    <label>Address</label>
+                    <textarea name="address" placeholder="Enter your full address" rows="2" style="width:100%; padding: 0.75rem 1rem; border: 1px solid #e2e8f0; border-radius: 8px; font-family: 'Inter', sans-serif; resize: vertical; margin-top: 5px;"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Select Your Role</label>
+                    <div class="roles-grid">
+                        <label class="role-card">
+                            <input type="radio" name="role" value="Citizen" onclick="showRoleFields()" required>
+                            <div class="role-content">
+                                <span style="font-size: 24px;">👤</span>
+                                <span>Citizen</span>
+                            </div>
+                        </label>
+
+                        <label class="role-card">
+                            <input type="radio" name="role" value="Politician" onclick="showRoleFields()">
+                            <div class="role-content">
+                                <span style="font-size: 24px;">🏛️</span>
+                                <span>Politician</span>
+                            </div>
+                        </label>
+
+                        <label class="role-card">
+                            <input type="radio" name="role" value="Moderator" onclick="showRoleFields()">
+                            <div class="role-content">
+                                <span style="font-size: 24px;">🛡️</span>
+                                <span>Moderator</span>
+                            </div>
+                        </label>
+
+                        <label class="role-card">
+                            <input type="radio" name="role" value="Admin" onclick="showRoleFields()">
+                            <div class="role-content">
+                                <span style="font-size: 24px;">⚙️</span>
+                                <span>Admin</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Dynamic Fields Section -->
+                <div id="citizen-fields" class="role-specific-fields" style="display: none;">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Date of Birth</label>
+                            <input type="date" name="dob">
+                        </div>
+                        <div class="form-group">
+                            <label>Ward / Constituency</label>
+                            <input type="text" name="ward" placeholder="Your local ward">
+                        </div>
+                    </div>
+                </div>
+
+                <div id="politician-fields" class="role-specific-fields" style="display: none;">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Political Party</label>
+                            <input type="text" name="politicalParty" placeholder="E.g. Democratic, Republican, Independent">
+                        </div>
+                        <div class="form-group">
+                            <label>Representing Constituency</label>
+                            <input type="text" name="ward" placeholder="Constituency you represent" id="politician-ward">
+                        </div>
+                    </div>
+                </div>
+
+                <div id="moderator-fields" class="role-specific-fields" style="display: none;">
+                    <div class="form-group">
+                        <label>Department / Agency</label>
+                        <input type="text" name="department" placeholder="E.g. Public Works, Sanitation">
+                    </div>
+                </div>
+
+                <div class="form-group" style="display: flex; align-items: center; gap: 10px; margin-bottom: 20px;">
+                    <input type="checkbox" id="terms" required style="width: auto; margin: 0;">
+                    <label for="terms" style="margin-bottom: 0; font-size: 14px; font-weight: normal; cursor: pointer;">I agree to the Terms of Service and Privacy Policy</label>
+                </div>
+
+                <button type="submit" class="btn-primary-modern">Sign Up</button>
+                
+                <div style="text-align: center; margin-top: 20px;">
+                    <p style="color: #4a5568; font-size: 14px;">Already have an account? <a href="/" style="color: #8ba3e8; font-weight: 600; text-decoration: none;">Login Here</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</body>
+<script>
+    function showRoleFields() {
+        // Hide all first
+        document.querySelectorAll('.role-specific-fields').forEach(el => {
+            el.style.display = 'none';
+            // Disable inputs in hidden sections so they don't override or cause validation issues if not needed
+            el.querySelectorAll('input, select, textarea').forEach(input => input.disabled = true);
+        });
+        
+        // Get selected role
+        const selectedRole = document.querySelector('input[name="role"]:checked');
+        if (selectedRole) {
+            const val = selectedRole.value.toLowerCase();
+            const fieldId = val + '-fields';
+            const fieldsEl = document.getElementById(fieldId);
+            
+            if (fieldsEl) {
+                fieldsEl.style.display = 'block';
+                // Enable inputs in the active section
+                fieldsEl.querySelectorAll('input, select, textarea').forEach(input => input.disabled = false);
+            }
+            
+            // Note: Since Politician and Citizen both use 'ward' we ensure only the active one is enabled to send the param properly
+        }
+    }
+</script>
+</html>

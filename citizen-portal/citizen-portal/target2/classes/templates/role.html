@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Select Role</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="login-body">
+
+<div class="login-container">
+    <div class="login-card">
+
+        <h2>Select Your Role</h2>
+
+        <form action="/dashboard" method="post">
+
+            <input type="hidden" name="name" th:value="${name}">
+
+            <select name="role" required>
+                <option value="">Select Role</option>
+                <option value="Citizen">Citizen</option>
+                <option value="Politician">Politician</option>
+                <option value="Moderator">Moderator</option>
+                <option value="Admin">Admin</option>
+            </select>
+
+            <button type="submit">Continue to Dashboard</button>
+        </form>
+
+    </div>
+</div>
+
+</body>
+</html>

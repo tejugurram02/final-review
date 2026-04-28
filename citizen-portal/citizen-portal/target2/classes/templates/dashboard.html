@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>CivicConnect - Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css?v=10">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="dashboard-page">
+
+<nav class="topbar-modern">
+    <div class="logo-modern">
+        <div class="logo-icon-small"><i class="fa-solid fa-building"></i></div>
+        <span>CivicConnect</span>
+    </div>
+
+    <div class="nav-links-modern">
+        <a href="/dashboard" class="active">Dashboard</a>
+        <a href="/issues">Issues</a>
+        <a href="/updates">Updates</a>
+        <a href="/discussions">Discussions</a>
+        <a href="#">LinkedIn Article</a>
+    </div>
+
+    <div class="user-section-modern">
+        <div class="notification-icon">
+            <i class="fa-regular fa-bell"></i>
+            <span class="badge">3</span>
+        </div>
+        <div class="user-info">
+            <span class="user-name" th:text="${name != null ? name : 'likhuiiii'}">likhuiiii</span>
+            <span class="user-role" th:text="${role != null ? role : 'Moderator'}">Moderator</span>
+        </div>
+        <a href="/logout" class="logout-icon" title="Logout"><i class="fa-solid fa-arrow-right-from-bracket"></i></a>
+    </div>
+</nav>
+
+<div class="container-modern">
+    <div class="page-header">
+        <h1>Welcome back!</h1>
+        <p class="subtitle">Connect with your representatives</p>
+    </div>
+
+    <div class="stats-grid">
+        <!-- TOTAL ISSUES -->
+        <div class="stat-card-modern fade-in" style="animation-delay: 0.1s" onclick="location.href='/issues'">
+            <div class="stat-top">
+                <div class="stat-icon-wrapper"><i class="fa-regular fa-clipboard" style="color: #f87171;"></i></div>
+                <span class="stat-badge badge-green">+12%</span>
+            </div>
+            <h2 th:text="${totalIssues != null ? totalIssues : '3'}">3</h2>
+            <p>Total Issues</p>
+        </div>
+
+        <!-- RESOLVED -->
+        <div class="stat-card-modern fade-in" style="animation-delay: 0.2s" onclick="location.href='/issues'">
+            <div class="stat-top">
+                <div class="stat-icon-wrapper"><i class="fa-regular fa-square-check" style="color: #4ade80;"></i></div>
+                <span class="stat-badge badge-blue">Active</span>
+            </div>
+            <h2 th:text="${resolved != null ? resolved : '0'}">0</h2>
+            <p>Resolved</p>
+        </div>
+
+        <!-- UPDATES -->
+        <div class="stat-card-modern fade-in" style="animation-delay: 0.3s" onclick="location.href='/updates'">
+            <div class="stat-top">
+                <div class="stat-icon-wrapper"><i class="fa-solid fa-bullhorn" style="color: #f43f5e;"></i></div>
+                <span class="stat-badge badge-yellow">New</span>
+            </div>
+            <h2 th:text="${updates != null ? updates : '0'}">0</h2>
+            <p>Updates</p>
+        </div>
+
+        <!-- DISCUSSIONS -->
+        <div class="stat-card-modern fade-in" style="animation-delay: 0.4s" onclick="location.href='/discussions'">
+            <div class="stat-top">
+                <div class="stat-icon-wrapper"><i class="fa-regular fa-comments" style="color: #c084fc;"></i></div>
+                <span class="stat-badge badge-purple">Active</span>
+            </div>
+            <h2 th:text="${discussions != null ? discussions : '0'}">0</h2>
+            <p>Discussions</p>
+        </div>
+    </div>
+
+    <div class="quick-actions-section fade-in" style="animation-delay: 0.5s">
+        <h3>Quick Actions</h3>
+        <div class="quick-actions">
+            <!-- Citizen Actions -->
+            <a th:if="${role == 'Citizen'}" href="/add-issue" class="action-btn"><i class="fa-solid fa-bullhorn" style="color: #3b82f6;"></i> Report an Issue</a>
+            <a th:if="${role == 'Citizen'}" href="/issues" class="action-btn"><i class="fa-regular fa-clipboard" style="color: #f97316;"></i> Track My Reports</a>
+            <a th:if="${role == 'Citizen'}" href="/discussions" class="action-btn"><i class="fa-regular fa-comments" style="color: #a855f7;"></i> Join Discussion</a>
+
+            <!-- Politician Actions -->
+            <a th:if="${role == 'Politician'}" href="/issues" class="action-btn"><i class="fa-solid fa-reply" style="color: #3b82f6;"></i> Respond to Issues</a>
+            <a th:if="${role == 'Politician'}" href="/updates" class="action-btn"><i class="fa-solid fa-pen-to-square" style="color: #10b981;"></i> Post Update</a>
+            <a th:if="${role == 'Politician'}" href="/discussions" class="action-btn"><i class="fa-regular fa-comments" style="color: #a855f7;"></i> View Feedback</a>
+
+            <!-- Moderator Actions -->
+            <a th:if="${role == 'Moderator'}" href="/issues" class="action-btn"><i class="fa-solid fa-shield-halved" style="color: #3b82f6;"></i> Review Queue</a>
+            <a th:if="${role == 'Moderator'}" href="/discussions" class="action-btn"><i class="fa-solid fa-gavel" style="color: #f97316;"></i> Moderate Discussions</a>
+
+            <!-- Admin Actions -->
+            <a th:if="${role == 'Admin'}" href="#" class="action-btn"><i class="fa-solid fa-users" style="color: #3b82f6;"></i> Manage Users</a>
+            <a th:if="${role == 'Admin'}" href="#" class="action-btn"><i class="fa-solid fa-server" style="color: #8b5cf6;"></i> System Logs</a>
+        </div>
+    </div>
+
+    <div class="activity-box-modern fade-in" style="animation-delay: 0.6s">
+        <div class="activity-header">
+            <h3>Recent Activity</h3>
+            <a href="/issues" class="view-all">View All <i class="fa-solid fa-arrow-right-long"></i></a>
+        </div>
+        
+        <div class="activity-list">
+            <div class="activity-item" th:if="${#lists.isEmpty(issues)}">
+                <p style="color: var(--text-muted); padding: 20px;">No recent issues reported yet.</p>
+            </div>
+            <div class="activity-item" th:each="issue : ${issues}">
+                <div class="activity-icon">
+                    <i class="fa-regular fa-clipboard" style="color:#94a3b8" th:if="${issue.status == 'Pending'}"></i>
+                    <i class="fa-solid fa-check" style="color:#10b981" th:if="${issue.status == 'Resolved'}"></i>
+                </div>
+                <div class="activity-content">
+                    <h4 th:text="${issue.title}">road problem</h4>
+                    <p th:text="${issue.description}">breakdown</p>
+                    <div class="activity-meta">
+                        <span class="date">Just now</span>
+                        <span class="status" 
+                              th:classappend="${issue.status == 'Resolved' ? 'badge-green' : 'badge-warning'}" 
+                              th:text="${issue.status}">pending</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

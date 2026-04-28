@@ -1,0 +1,8 @@
+com\project\portal\repository\DiscussionRepository.class
+com\project\portal\CitizenPortalApplication.class
+com\project\portal\repository\IssueRepository.class
+com\project\portal\model\User.class
+com\project\portal\model\Discussion.class
+com\project\portal\repository\UserRepository.class
+com\project\portal\controller\PortalController.class
+com\project\portal\model\Issue.class

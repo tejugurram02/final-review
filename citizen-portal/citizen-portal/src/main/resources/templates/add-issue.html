@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>CivicConnect - Report an Issue</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css?v=10">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="dashboard-page">
+
+<nav class="topbar-modern">
+    <div class="logo-modern">
+        <div class="logo-icon-small"><i class="fa-solid fa-building"></i></div>
+        <span>CivicConnect</span>
+    </div>
+
+    <div class="nav-links-modern">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/issues" class="active">Issues</a>
+        <a href="/updates">Updates</a>
+        <a href="/discussions">Discussions</a>
+    </div>
+
+    <div class="user-section-modern">
+        <a href="/logout" class="logout-icon" title="Logout"><i class="fa-solid fa-arrow-right-from-bracket"></i></a>
+    </div>
+</nav>
+
+<div class="container-modern">
+    <div class="page-header" style="margin-bottom: 20px;">
+        <h1>Report a New Issue</h1>
+        <p class="subtitle">Your feedback helps improve our community.</p>
+    </div>
+
+    <div class="activity-box-modern fade-in" style="max-width: 600px;">
+        <div class="activity-header">
+            <h3>Issue Details</h3>
+        </div>
+        
+        <div style="padding: 30px;">
+            <form action="/save-issue" method="post">
+                <div class="form-group">
+                    <label>Issue Title</label>
+                    <input type="text" name="title" placeholder="e.g. Broken streetlight on Main St" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea name="description" placeholder="Please provide specific details..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Status</label>
+                    <select name="status">
+                        <option value="Pending">Pending</option>
+                        <option value="Resolved">Resolved</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-primary-modern" style="margin-top: 25px;">Submit Report</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

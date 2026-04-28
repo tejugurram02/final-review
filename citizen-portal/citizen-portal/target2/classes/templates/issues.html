@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>CivicConnect - All Issues</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css?v=10">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="dashboard-page">
+
+<nav class="topbar-modern">
+    <div class="logo-modern">
+        <div class="logo-icon-small"><i class="fa-solid fa-building"></i></div>
+        <span>CivicConnect</span>
+    </div>
+
+    <div class="nav-links-modern">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/issues" class="active">Issues</a>
+        <a href="/updates">Updates</a>
+        <a href="/discussions">Discussions</a>
+    </div>
+
+    <div class="user-section-modern">
+        <a href="/logout" class="logout-icon" title="Logout"><i class="fa-solid fa-arrow-right-from-bracket"></i></a>
+    </div>
+</nav>
+
+<div class="container-modern">
+
+    <div class="page-header" style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 30px;">
+        <div>
+            <h1>All Reported Issues</h1>
+            <p class="subtitle">Track, monitor, and respond to community reports</p>
+        </div>
+		<a href="/add-issue" class="action-btn" style="background: var(--primary); color: white; border: none; padding: 12px 20px;"><i class="fa-solid fa-plus"></i> Report Issue</a>
+    </div>
+
+    <div class="activity-box-modern fade-in">
+        <div class="activity-header">
+            <h3>Issue Queue</h3>
+        </div>
+        
+        <div class="activity-list">
+            <div class="activity-item" th:if="${#lists.isEmpty(issues)}">
+                <p style="color: var(--text-muted); padding: 20px;">No issues reported yet 🚀</p>
+            </div>
+
+            <div class="activity-item" th:each="i : ${issues}">
+                <div class="activity-icon">
+                    <i class="fa-regular fa-clipboard" style="color:#94a3b8" th:if="${i.status == 'Pending'}"></i>
+                    <i class="fa-solid fa-check" style="color:#10b981" th:if="${i.status == 'Resolved'}"></i>
+                </div>
+                <div class="activity-content" style="flex: 1;">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                        <div>
+                            <h4 th:text="${i.title}" style="font-size: 18px; margin-bottom: 8px;">Title</h4>
+                            <p th:text="${i.description}" style="font-size: 15px; color: var(--text-muted); line-height: 1.5; margin-bottom: 15px;">Description</p>
+                            <div class="activity-meta">
+                                <span class="date">Ticket #<span th:text="${i.id}"></span></span>
+                                <span class="status" 
+                                      th:classappend="${i.status == 'Resolved'} ? 'badge-green' : 'badge-warning'" 
+                                      th:text="${i.status}">
+                                </span>
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 10px;">
+                            <button class="action-btn" style="padding: 8px 15px; font-size: 13px;"><i class="fa-regular fa-comment"></i> Discuss</button>
+                            <!-- Politicians can mark resolved -->
+                            <form action="/save-issue" method="post" th:if="${i.status == 'Pending'}" style="margin: 0;">
+                                <input type="hidden" name="id" th:value="${i.id}">
+                                <input type="hidden" name="title" th:value="${i.title}">
+                                <input type="hidden" name="description" th:value="${i.description}">
+                                <input type="hidden" name="status" value="Resolved">
+                                <button type="submit" class="action-btn" style="padding: 8px 15px; font-size: 13px; color: #10b981; border-color: #10b981;"><i class="fa-solid fa-check"></i> Resolve</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

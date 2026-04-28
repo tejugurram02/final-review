@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>CivicConnect Login</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="login-body">
+
+<div class="login-container">
+
+    <!-- BRAND -->
+    <div class="brand">
+        <h1>CivicConnect</h1>
+        <p>Your Voice in Government</p>
+    </div>
+
+    <!-- LOGIN CARD -->
+    <div class="login-card">
+        <h2>Sign in to continue</h2>
+
+        <!-- 🔴 ERROR MESSAGE -->
+        <p th:if="${error}" style="color:red; font-size:14px;">
+            <span th:text="${error}"></span>
+        </p>
+
+        <!-- LOGIN FORM -->
+        <form action="/login" method="post">
+
+            <!-- EMAIL -->
+            <input type="email" name="email" placeholder="Enter Email" required>
+
+            <!-- PASSWORD -->
+            <input type="password" name="password" placeholder="Enter Password" required>
+
+            <!-- BUTTON -->
+            <button type="submit">Login</button>
+        </form>
+
+        <!-- REGISTER LINK -->
+        <p class="register-link">
+            New User?
+            <a href="/register">Register Here</a>
+        </p>
+    </div>
+
+</div>
+
+</body>
+</html>

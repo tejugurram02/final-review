@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>CivicConnect - Updates</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="dashboard-page">
+
+<nav class="topbar-modern">
+    <div class="logo-modern">
+        <div class="logo-icon-small"><i class="fa-solid fa-building"></i></div>
+        <span>CivicConnect</span>
+    </div>
+
+    <div class="nav-links-modern">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/issues">Issues</a>
+        <a href="/updates" class="active">Updates</a>
+        <a href="/discussions">Discussions</a>
+    </div>
+
+    <div class="user-section-modern">
+        <a href="/logout" class="logout-icon" title="Logout"><i class="fa-solid fa-arrow-right-from-bracket"></i></a>
+    </div>
+</nav>
+
+<div class="container-modern">
+    <div class="page-header" style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 30px;">
+        <div>
+            <h1>Official Updates</h1>
+            <p class="subtitle">Latest announcements from your representatives</p>
+        </div>
+        <button class="action-btn" style="background: #10b981; color: white; border: none; padding: 12px 20px;"><i class="fa-solid fa-bullhorn"></i> Post Update</button>
+    </div>
+
+    <div class="activity-box-modern fade-in">
+        <div class="activity-header">
+            <h3>Recent Announcements</h3>
+        </div>
+        
+        <div class="activity-list">
+            <div class="activity-item">
+                <div class="activity-icon"><i class="fa-solid fa-bullhorn" style="color:#f43f5e"></i></div>
+                <div class="activity-content">
+                    <h4 style="font-size: 18px; margin-bottom: 8px;">Road repair completed on Main St</h4>
+                    <p style="font-size: 15px; color: var(--text-muted); line-height: 1.5; margin-bottom: 15px;">The potholes have been successfully filled and repaved.</p>
+                    <div class="activity-meta">
+                        <span class="date">Today, 10:00 AM</span>
+                        <span class="status badge-green">Completed</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="activity-item">
+                <div class="activity-icon"><i class="fa-regular fa-lightbulb" style="color:#eab308"></i></div>
+                <div class="activity-content">
+                    <h4 style="font-size: 18px; margin-bottom: 8px;">Street lights installed</h4>
+                    <p style="font-size: 15px; color: var(--text-muted); line-height: 1.5; margin-bottom: 15px;">New solar-powered street lights have been deployed in Park Ave.</p>
+                    <div class="activity-meta">
+                        <span class="date">Yesterday</span>
+                        <span class="status badge-blue">Info</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
